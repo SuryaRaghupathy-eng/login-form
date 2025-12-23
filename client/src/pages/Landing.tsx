@@ -71,25 +71,25 @@ export default function Landing() {
         >
           <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-medium border border-primary/20">
             <Zap className="w-3 h-3 sm:w-4 sm:h-4 mr-2 fill-primary" />
-            Productivity Reimagined
+            Local SEO Intelligence
           </div>
           
           <h1 className="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.2] sm:leading-[1.1]">
-            Organize your life <br />
+            Track your local rankings <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-500">
-              in seconds.
+              across all markets.
             </span>
           </h1>
           
           <p className="text-base sm:text-lg lg:text-xl text-slate-500 leading-relaxed">
-            Stop juggling tasks in your head. Join thousands of users who have streamlined their workflow with our intuitive platform.
+            Monitor your local search visibility in multiple locations at once. See where you rank and identify opportunities for growth.
           </p>
 
           <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4">
             {[
-              "Real-time synchronization across devices",
-              "Secure Google Authentication",
-              "Beautiful, distraction-free interface"
+              "Multi-location ranking tracking",
+              "Organic SERP data included",
+              "Built for local SEO professionals"
             ].map((feature, i) => (
               <div key={i} className="flex items-start gap-3 text-slate-700 font-medium text-sm sm:text-base">
                 <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
@@ -113,7 +113,7 @@ export default function Landing() {
               </div>
               <CardTitle className="text-2xl sm:text-3xl">Create Account</CardTitle>
               <CardDescription className="text-sm sm:text-base">
-                Sign up instantly to get started
+                Get started in seconds
               </CardDescription>
             </CardHeader>
 
@@ -136,7 +136,7 @@ export default function Landing() {
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
                   <span className="bg-white px-2 text-slate-400">
-                    Trusted by developers
+                    By SEO agencies and professionals
                   </span>
                 </div>
               </div>
