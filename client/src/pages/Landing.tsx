@@ -52,48 +52,48 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FDFEFE] overflow-hidden relative selection:bg-primary/20">
+    <div className="min-h-screen bg-[#FDFEFE] overflow-hidden relative selection:bg-primary/20 flex flex-col">
       
       {/* Background Decor */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute -top-[20%] -right-[10%] w-[600px] h-[600px] rounded-full bg-indigo-500/5 blur-[100px]" />
-        <div className="absolute top-[40%] -left-[10%] w-[500px] h-[500px] rounded-full bg-blue-500/5 blur-[100px]" />
+        <div className="absolute -top-[20%] -right-[10%] w-[300px] h-[300px] sm:w-[600px] sm:h-[600px] rounded-full bg-indigo-500/5 blur-[100px]" />
+        <div className="absolute top-[40%] -left-[10%] w-[250px] h-[250px] sm:w-[500px] sm:h-[500px] rounded-full bg-blue-500/5 blur-[100px]" />
       </div>
 
-      <div className="container relative mx-auto px-4 h-screen flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-12 lg:gap-20">
+      <div className="relative flex-1 flex flex-col lg:flex-row items-center justify-center gap-8 sm:gap-12 lg:gap-20 px-4 sm:px-6 py-8 sm:py-12 lg:py-0 max-w-7xl mx-auto w-full">
         
         {/* Left Content */}
         <motion.div 
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="lg:w-1/2 max-w-xl space-y-8"
+          className="w-full lg:w-1/2 max-w-2xl space-y-6 sm:space-y-8"
         >
-          <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium border border-primary/20">
-            <Zap className="w-4 h-4 mr-2 fill-primary" />
+          <div className="inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-medium border border-primary/20">
+            <Zap className="w-3 h-3 sm:w-4 sm:h-4 mr-2 fill-primary" />
             Productivity Reimagined
           </div>
           
-          <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.2] sm:leading-[1.1]">
             Organize your life <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-500">
               in seconds.
             </span>
           </h1>
           
-          <p className="text-xl text-slate-500 leading-relaxed">
+          <p className="text-base sm:text-lg lg:text-xl text-slate-500 leading-relaxed">
             Stop juggling tasks in your head. Join thousands of users who have streamlined their workflow with our intuitive platform.
           </p>
 
-          <div className="space-y-4 pt-4">
+          <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4">
             {[
               "Real-time synchronization across devices",
               "Secure Google Authentication",
               "Beautiful, distraction-free interface"
             ].map((feature, i) => (
-              <div key={i} className="flex items-center text-slate-700 font-medium">
-                <CheckCircle2 className="w-5 h-5 text-green-500 mr-3" />
-                {feature}
+              <div key={i} className="flex items-start gap-3 text-slate-700 font-medium text-sm sm:text-base">
+                <CheckCircle2 className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                <span>{feature}</span>
               </div>
             ))}
           </div>
@@ -104,25 +104,26 @@ export default function Landing() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="w-full lg:w-[420px]"
+          className="w-full sm:max-w-sm lg:w-auto lg:max-w-none"
         >
-          <Card className="border-slate-200/60 shadow-2xl shadow-indigo-500/10">
-            <CardHeader className="space-y-3 pb-8 text-center">
-              <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mx-auto mb-2 text-indigo-600">
-                <ShieldCheck className="w-6 h-6" />
+          <Card className="w-full border-slate-200/60 shadow-2xl shadow-indigo-500/10">
+            <CardHeader className="space-y-2 sm:space-y-3 pb-6 sm:pb-8 text-center">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-indigo-100 rounded-xl flex items-center justify-center mx-auto mb-1 sm:mb-2 text-indigo-600">
+                <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <CardTitle className="text-3xl">Create Account</CardTitle>
-              <CardDescription className="text-base">
+              <CardTitle className="text-2xl sm:text-3xl">Create Account</CardTitle>
+              <CardDescription className="text-sm sm:text-base">
                 Sign up instantly to get started
               </CardDescription>
             </CardHeader>
 
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 px-4 sm:px-6">
               <div className="grid gap-2">
                 <Button 
                   variant="google" 
                   onClick={handleLogin}
-                  className="w-full group hover:shadow-md transition-all duration-300"
+                  className="w-full group hover:shadow-md transition-all duration-300 text-sm sm:text-base py-5 sm:py-6"
+                  data-testid="button-google-signin"
                 >
                   <GoogleIcon />
                   <span className="group-hover:text-slate-900 transition-colors">Sign up with Google</span>
@@ -141,8 +142,8 @@ export default function Landing() {
               </div>
             </CardContent>
 
-            <CardFooter className="flex flex-col gap-4 text-center pb-8">
-              <p className="text-xs text-slate-400 leading-relaxed px-6">
+            <CardFooter className="flex flex-col gap-3 sm:gap-4 text-center pb-6 sm:pb-8 px-4 sm:px-6">
+              <p className="text-xs text-slate-400 leading-relaxed">
                 By clicking continue, you agree to our <a href="#" className="underline hover:text-indigo-500">Terms of Service</a> and <a href="#" className="underline hover:text-indigo-500">Privacy Policy</a>.
               </p>
             </CardFooter>
